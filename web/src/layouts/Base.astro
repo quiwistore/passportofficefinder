@@ -1,0 +1,79 @@
+---
+import { SITE, NAME, MES } from '../lib/u.js';
+const { title, path, ld = [], noindex = false, og = '/og.png' } = Astro.props;
+const url = SITE + path;
+const desc = Astro.props.desc.length > 158 ? Astro.props.desc.slice(0, 155).replace(/[\s,;:]+\S*$/, '') + '…' : Astro.props.desc;
+const lds = (Array.isArray(ld) ? ld : [ld]).filter(Boolean);
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={desc} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={SITE + og} />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={SITE + og} />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#0b5d4b" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/s.css?v=1" />
+{lds.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+</head>
+<body>
+<header class="top">
+  <div class="w top-in">
+    <a href="/" class="logo"><svg class="lg" aria-hidden="true"><use href="/i.svg#logo"/></svg><span>Passport<b>Office</b>Finder</span></a>
+    <input type="checkbox" id="nav" class="nav-t" aria-label="Open menu" />
+    <label for="nav" class="burger" aria-hidden="true"><svg class="i"><use href="/i.svg#menu"/></svg></label>
+    <nav class="nav" aria-label="Main">
+      <a href="/search/">Near me</a>
+      <a href="/passport-fee-calculator/">Fee calculator</a>
+      <a href="/how-long-does-a-passport-take/">Wait times</a>
+      <a href="/regional-passport-agencies/">Urgent travel</a>
+      <a href="/#states">States</a>
+    </nav>
+  </div>
+</header>
+<div class="note-bar"><div class="w"><svg class="i" aria-hidden="true"><use href="/i.svg#info"/></svg> Independent guide, <strong>not the U.S. Department of State</strong>. We don't book appointments, take applications or charge fees.</div></div>
+<slot />
+<footer class="foot">
+  <div class="w foot-in">
+    <div>
+      <p class="foot-brand">Passport Office Finder</p>
+      <p>A free, independent guide to where and how to apply for a U.S. passport. Facility data comes from the U.S. Department of State's public acceptance facility database; fees and wait times from travel.state.gov. Updated {MES}.</p>
+    </div>
+    <div>
+      <p class="foot-h">Plan</p>
+      <a href="/search/">Facilities near a ZIP code</a><a href="/passport-fee-calculator/">Form and fee calculator</a><a href="/passport-fees/">Passport fees</a><a href="/how-long-does-a-passport-take/">Processing times</a><a href="/expedited-passport/">Expedited service</a>
+    </div>
+    <div>
+      <p class="foot-h">Apply</p>
+      <a href="/passport-appointment/">Appointments</a><a href="/walk-in-passport/">Walk-in options</a><a href="/passport-at-the-post-office/">At the post office</a><a href="/regional-passport-agencies/">Passport agencies</a><a href="/talk-to-a-real-person/">Reach a real person</a>
+    </div>
+    <div>
+      <p class="foot-h">Site</p>
+      <a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a>
+    </div>
+  </div>
+  <p class="w foot-legal">Not affiliated with the U.S. Department of State, USPS or any acceptance facility. Official applications, appointments and payments happen only at travel.state.gov, usps.com and the facilities themselves.</p>
+</footer>
+<script is:inline>document.querySelectorAll('[data-hoy]').forEach(function(t){var d=(new Date().getDay()+6)%7;var r=t.querySelectorAll('tr')[d+1];if(r)r.classList.add('hoy')});</script>
+</body>
+</html>

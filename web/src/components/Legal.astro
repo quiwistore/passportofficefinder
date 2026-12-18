@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import L from '../data/legal.json';
+import { crumbs } from '../lib/u.js';
+const { k, path } = Astro.props;
+const d = L[k];
+const html = d.html.replaceAll('{{EMAIL}}', 'contact@passportofficefinder.com');
+---
+<Base title={d.title} desc={d.description} path={path} ld={[crumbs([['Home', '/'], [d.h1, path]])]}>
+<main class="w"><article class="prose">
+  <p class="crumbs"><a href="/">Home</a> › {d.h1}</p>
+  <h1>{d.h1}</h1>
+  <Fragment set:html={html} />
+</article></main>
+</Base>

@@ -1,0 +1,324 @@
+cuenta c05 sc-domain:passportofficefinder.com
+
+DIARIA (fecha clics impr pos)
+2026-07-16 0 0 0.0
+2026-07-17 0 7 20.6
+2026-07-18 0 317 19.9
+2026-07-19 1 1138 18.3
+2026-07-20 21 3384 14.2
+2026-07-21 21 5588 12.8
+2026-07-22 14 3265 14.2
+2026-07-23 5 1544 15.2
+2026-07-24 6 1430 15.6
+2026-07-25 0 56 37.9
+2026-07-26 0 71 39.2
+2026-07-27 0 57 36.1
+2026-07-28 0 32 43.1
+2026-07-29 0 42 41.6
+2026-07-30 0 37 58.8
+2026-07-31 0 42 55.0
+2026-08-01 0 59 47.0
+2026-08-02 0 123 48.8
+2026-08-03 0 108 44.4
+2026-08-04 1 78 41.9
+2026-08-05 0 82 42.6
+2026-08-06 0 61 44.9
+2026-08-07 0 55 50.5
+2026-08-08 0 49 61.2
+2026-08-09 0 88 50.3
+2026-08-10 0 108 42.5
+2026-08-11 0 36 44.4
+2026-08-12 0 75 62.9
+2026-08-13 0 115 62.3
+2026-08-14 0 132 60.5
+2026-08-15 0 111 66.5
+2026-08-16 0 149 65.7
+2026-08-17 0 129 67.1
+2026-08-18 0 133 72.8
+2026-08-19 0 165 71.4
+2026-08-20 0 92 72.2
+2026-08-21 0 82 65.7
+2026-08-22 0 56 70.7
+2026-08-23 0 25 66.2
+2026-08-24 0 44 72.0
+2026-08-25 0 64 66.4
+2026-08-26 0 56 66.6
+2026-08-27 0 65 67.2
+2026-08-28 0 57 61.8
+2026-08-29 0 84 67.3
+2026-08-30 0 61 69.2
+2026-08-31 0 50 62.2
+2026-09-01 0 44 59.9
+2026-09-02 0 17 52.2
+2026-09-03 0 22 49.5
+2026-09-04 0 27 42.8
+2026-09-05 0 20 35.8
+2026-09-06 0 22 48.8
+2026-09-07 0 23 53.3
+2026-09-08 0 23 30.9
+2026-09-09 0 31 43.0
+2026-09-10 0 20 41.5
+2026-09-11 0 21 24.8
+2026-09-12 0 36 25.9
+2026-09-13 0 34 32.3
+2026-09-14 0 21 40.6
+2026-09-15 0 24 34.0
+2026-09-16 0 15 38.7
+2026-09-17 0 10 30.0
+2026-09-18 1 16 38.3
+2026-09-19 0 3 32.7
+2026-09-20 0 4 52.0
+2026-09-21 0 4 43.3
+2026-09-22 0 4 68.0
+2026-09-23 0 8 59.5
+2026-09-24 0 16 50.4
+2026-09-25 0 21 40.0
+2026-09-26 0 22 34.6
+2026-09-27 0 13 35.8
+2026-09-28 0 14 24.7
+2026-09-29 0 12 20.2
+2026-09-30 0 11 28.5
+2026-10-01 0 10 32.3
+2026-10-02 0 17 50.5
+2026-10-03 0 6 35.0
+2026-10-04 0 23 40.3
+2026-10-05 0 50 54.5
+2026-10-06 0 32 58.6
+2026-10-07 0 26 55.5
+2026-10-08 0 19 69.3
+2026-10-09 0 27 57.0
+2026-10-10 0 21 59.6
+2026-10-11 0 19 65.5
+2026-10-12 0 15 57.3
+2026-10-13 0 23 46.8
+2026-10-14 0 17 66.9
+2026-10-15 0 17 56.2
+2026-10-16 0 29 61.3
+2026-10-17 0 33 67.1
+2026-10-18 0 45 65.1
+2026-10-19 0 8 58.3
+2026-10-20 0 11 71.1
+2026-10-21 0 21 58.2
+2026-10-22 0 12 40.4
+2026-10-23 0 21 52.3
+2026-10-24 0 10 46.5
+2026-10-25 0 37 64.9
+2026-10-26 0 24 61.6
+2026-10-27 0 8 59.0
+2026-10-28 0 6 60.5
+2026-10-29 0 2 3.0
+2026-10-30 0 0 0.0
+2026-10-31 0 3 54.0
+2026-11-01 0 6 49.7
+2026-11-02 0 8 33.5
+2026-11-03 2 19 26.3
+2026-11-04 0 9 34.4
+2026-11-05 0 8 74.5
+2026-11-06 0 8 50.1
+2026-11-07 0 5 40.4
+2026-11-08 0 15 67.5
+2026-11-09 0 3 58.7
+2026-11-10 0 8 56.6
+2026-11-11 0 20 53.8
+2026-11-12 1 7 35.7
+2026-11-13 0 11 75.3
+2026-11-14 0 22 57.1
+2026-11-15 0 11 60.5
+2026-11-16 0 9 47.9
+2026-11-17 0 16 59.4
+2026-11-18 0 4 71.3
+2026-11-19 0 15 57.9
+2026-11-20 0 6 13.5
+2026-11-21 0 4 9.5
+2026-11-22 0 7 40.9
+2026-11-23 0 1 81.0
+2026-11-24 0 4 72.3
+2026-11-25 0 4 29.5
+2026-11-26 0 5 57.2
+2026-11-27 0 10 67.8
+2026-11-28 0 28 59.9
+2026-11-29 0 37 62.8
+2026-11-30 0 44 57.7
+2026-12-01 0 15 64.5
+2026-12-02 0 40 62.8
+2026-12-03 0 20 50.6
+2026-12-04 0 18 60.4
+2026-12-05 0 17 69.2
+2026-12-06 0 44 58.0
+2026-12-07 0 23 60.7
+2026-12-08 0 31 52.6
+2026-12-09 0 16 58.3
+2026-12-10 0 14 57.4
+2026-12-11 0 11 66.5
+2026-12-12 0 12 49.8
+2026-12-13 0 19 67.3
+2026-12-14 0 21 64.9
+2026-12-15 0 8 58.6
+2026-12-16 0 3 6.0
+2026-12-17 0 0 0.0
+
+PAGINAS 480d: 3007 con impr, 4 con señal
+https://passportofficefinder.com/facility/western-carolina-university-passport-services/ 5c 23i 11.6
+https://passportofficefinder.com/alabama/montgomery/ 2c 28i 10.8
+https://passportofficefinder.com/facility/limestone-county-circuit-court-clerks-office/ 2c 28i 10.9
+https://passportofficefinder.com/facility/village-of-kaser/ 2c 2i 1.0
+https://passportofficefinder.com/arkansas/mena/ 1c 1i 5.0
+https://passportofficefinder.com/facility/aspen-hill-post-office/ 1c 109i 9.9
+https://passportofficefinder.com/facility/assumption-parish-clerk-of-court/ 1c 5i 8.2
+https://passportofficefinder.com/facility/birmingham-public-library-central/ 1c 19i 19.8
+https://passportofficefinder.com/facility/borough-of-leonia-clerks-office/ 1c 1i 9.0
+https://passportofficefinder.com/facility/cape-girardeau-public-library/ 1c 10i 8.6
+https://passportofficefinder.com/facility/castaic-passport-mega-site/ 1c 102i 9.2
+https://passportofficefinder.com/facility/clerk-of-the-district-court-chouteau-county/ 1c 1i 8.0
+https://passportofficefinder.com/facility/craig-county-clerk-of-circuit-court/ 1c 4i 6.5
+https://passportofficefinder.com/facility/cuyahoga-county-public-library-olmsted-falls-branch/ 1c 4i 8.3
+https://passportofficefinder.com/facility/denton-county-clerk-in-lewisville-tx/ 1c 21i 18.2
+https://passportofficefinder.com/facility/dixie-county-clerk-of-court/ 1c 1i 5.0
+https://passportofficefinder.com/facility/dover-post-office-dover/ 1c 32i 14.5
+https://passportofficefinder.com/facility/downtown-waco-station/ 1c 6i 9.2
+https://passportofficefinder.com/facility/fairview-post-office-fairview/ 1c 17i 8.8
+https://passportofficefinder.com/facility/fort-bend-county-district-clerks-office-sienna-annex/ 1c 29i 8.8
+https://passportofficefinder.com/facility/gaylordsville-post-office/ 1c 1i 9.0
+https://passportofficefinder.com/facility/greenville-branch-post-office/ 1c 21i 14.2
+https://passportofficefinder.com/facility/gwinnett-county-public-library-mountain-park-branch/ 1c 1i 11.0
+https://passportofficefinder.com/facility/indian-river-county-clerk-of-court-vero-beach-courthouse/ 1c 20i 9.2
+https://passportofficefinder.com/facility/juneau-county-clerk-office/ 1c 5i 9.0
+https://passportofficefinder.com/facility/kane-county-clerk-geneva-office/ 1c 2i 9.5
+https://passportofficefinder.com/facility/leesburg-main-post-office/ 1c 46i 20.0
+https://passportofficefinder.com/facility/libby-post-office/ 1c 3i 10.0
+https://passportofficefinder.com/facility/midland-county-circuit-court-clerks/ 1c 12i 8.9
+https://passportofficefinder.com/facility/mountain-home-public-library/ 1c 2i 11.0
+https://passportofficefinder.com/facility/north-point-post-office/ 1c 8i 10.1
+https://passportofficefinder.com/facility/roberto-clemente-post-office/ 1c 16i 25.1
+https://passportofficefinder.com/facility/scenic-regional-library-sullivan-branch/ 1c 1i 1.0
+https://passportofficefinder.com/facility/sibley-county-recorder/ 1c 1i 1.0
+https://passportofficefinder.com/facility/simsbury-public-library/ 1c 7i 7.1
+https://passportofficefinder.com/facility/st-charles-county-department-of-public-health/ 1c 8i 25.9
+https://passportofficefinder.com/facility/st-johns-county-clerk-of-courts-julington-creek-annex/ 1c 19i 21.1
+https://passportofficefinder.com/facility/town-of-apple-valley/ 1c 29i 8.4
+https://passportofficefinder.com/facility/town-of-new-milford/ 1c 25i 15.5
+https://passportofficefinder.com/facility/usps-deerfield-beach-post-office/ 1c 10i 16.8
+https://passportofficefinder.com/facility/usps-federal-court-house/ 1c 2i 32.5
+https://passportofficefinder.com/facility/van-wert-county-clerk-of-courts/ 1c 1i 6.0
+https://passportofficefinder.com/facility/wasco-po/ 1c 7i 6.3
+https://passportofficefinder.com/facility/west-tisbury-free-public-library/ 1c 7i 6.4
+https://passportofficefinder.com/facility/wsu-passport-acceptance-center/ 1c 30i 5.5
+https://passportofficefinder.com/florida/fort-myers/ 1c 66i 17.2
+https://passportofficefinder.com/florida/jacksonville/ 1c 79i 17.3
+https://passportofficefinder.com/georgia/acworth/ 1c 5i 12.8
+https://passportofficefinder.com/kentucky/maysville/ 1c 1i 7.0
+https://passportofficefinder.com/massachusetts/plymouth/ 1c 9i 8.7
+https://passportofficefinder.com/michigan/detroit/ 1c 84i 10.0
+https://passportofficefinder.com/new-jersey/elizabeth/ 1c 10i 9.5
+https://passportofficefinder.com/new-york/brooklyn/ 1c 366i 17.9
+https://passportofficefinder.com/new-york/kiryas-joel/ 1c 7i 8.3
+https://passportofficefinder.com/new-york/monticello/ 1c 4i 9.5
+https://passportofficefinder.com/new-york/newburgh/ 1c 21i 9.3
+https://passportofficefinder.com/new-york/troy/ 1c 14i 9.0
+https://passportofficefinder.com/oregon/salem/ 1c 59i 10.2
+https://passportofficefinder.com/pennsylvania/lehigh-valley/ 1c 4i 9.8
+https://passportofficefinder.com/pennsylvania/pottsville/ 1c 8i 9.1
+
+PAGINAS 120d: 405 con impr, 0 con señal
+https://passportofficefinder.com/facility/village-of-kaser/ 2c 2i 1.0
+https://passportofficefinder.com/facility/scenic-regional-library-sullivan-branch/ 1c 1i 1.0
+https://passportofficefinder.com/facility/st-charles-county-department-of-public-health/ 1c 1i 1.0
+https://passportofficefinder.com/ 0c 1305i 66.8
+https://passportofficefinder.com/agency/atlanta/ 0c 13i 67.2
+https://passportofficefinder.com/agency/chicago/ 0c 1i 73.0
+https://passportofficefinder.com/agency/connecticut/ 0c 1i 11.0
+https://passportofficefinder.com/agency/houston/ 0c 1i 20.0
+https://passportofficefinder.com/agency/los-angeles/ 0c 3i 78.0
+https://passportofficefinder.com/agency/san-diego/ 0c 8i 75.0
+https://passportofficefinder.com/alabama/ 0c 2i 66.5
+https://passportofficefinder.com/arizona/phoenix/ 0c 2i 45.5
+https://passportofficefinder.com/california/beverly-hills/ 0c 1i 72.0
+https://passportofficefinder.com/california/buena-park/ 0c 3i 81.3
+https://passportofficefinder.com/california/lake-hughes/ 0c 1i 10.0
+https://passportofficefinder.com/california/los-angeles/ 0c 24i 59.7
+https://passportofficefinder.com/california/san-marino/ 0c 1i 84.0
+https://passportofficefinder.com/california/santa-monica/ 0c 3i 53.0
+https://passportofficefinder.com/colorado/winter-park/ 0c 1i 3.0
+https://passportofficefinder.com/connecticut/ 0c 4i 3.8
+https://passportofficefinder.com/contact/ 0c 8i 9.0
+https://passportofficefinder.com/district-of-columbia/ 0c 4i 79.5
+https://passportofficefinder.com/expedited-passport/ 0c 15i 77.6
+https://passportofficefinder.com/facility/alexandria-library-barrett-branch/ 0c 1i 1.0
+https://passportofficefinder.com/facility/allendale-charter-township/ 0c 1i 55.0
+https://passportofficefinder.com/facility/alvin-post-office/ 0c 4i 51.3
+https://passportofficefinder.com/facility/ames-post-office/ 0c 2i 44.0
+https://passportofficefinder.com/facility/apex-post-office/ 0c 1i 64.0
+https://passportofficefinder.com/facility/appalachian-state-university-cpu/ 0c 1i 8.0
+https://passportofficefinder.com/facility/appleton-main-post-office/ 0c 2i 66.5
+https://passportofficefinder.com/facility/arlington-south-station-usps/ 0c 12i 57.8
+https://passportofficefinder.com/facility/astrodome-post-office/ 0c 1i 52.0
+https://passportofficefinder.com/facility/asu-passport-acceptance-office/ 0c 1i 8.0
+https://passportofficefinder.com/facility/austin-public-library/ 0c 2i 35.5
+https://passportofficefinder.com/facility/azusa-post-office/ 0c 5i 50.6
+https://passportofficefinder.com/facility/banks-county-public-library/ 0c 4i 8.8
+https://passportofficefinder.com/facility/bayport-blue-point-public-library/ 0c 3i 6.7
+https://passportofficefinder.com/facility/beaumont-post-office/ 0c 1i 11.0
+https://passportofficefinder.com/facility/bedford-public-library/ 0c 3i 10.0
+https://passportofficefinder.com/facility/belleville-post-office/ 0c 1i 12.0
+https://passportofficefinder.com/facility/belleville-public-library/ 0c 2i 9.0
+https://passportofficefinder.com/facility/bellflower-main-post-office/ 0c 1i 12.0
+https://passportofficefinder.com/facility/bensenville-community-public-library-district/ 0c 1i 5.0
+https://passportofficefinder.com/facility/berlin-peck-memorial-library/ 0c 1i 11.0
+https://passportofficefinder.com/facility/bessemer-post-office/ 0c 1i 8.0
+https://passportofficefinder.com/facility/beverly-hills-public-library/ 0c 1i 9.0
+https://passportofficefinder.com/facility/bexar-county-courthouse/ 0c 1i 100.0
+https://passportofficefinder.com/facility/bogota-public-library/ 0c 1i 7.0
+https://passportofficefinder.com/facility/boulder-main-post-office/ 0c 2i 4.5
+https://passportofficefinder.com/facility/bowie-main-post-office/ 0c 1i 68.0
+https://passportofficefinder.com/facility/brazil-post-office/ 0c 1i 97.0
+https://passportofficefinder.com/facility/brentwood-post-office-2/ 0c 1i 9.0
+https://passportofficefinder.com/facility/brewster-post-office-brewster/ 0c 1i 37.0
+https://passportofficefinder.com/facility/broken-arrow-main-post-office/ 0c 1i 11.0
+https://passportofficefinder.com/facility/brunswick-post-office/ 0c 1i 98.0
+https://passportofficefinder.com/facility/bryan-memorial-library/ 0c 1i 81.0
+https://passportofficefinder.com/facility/budd-lake-post-office/ 0c 3i 37.0
+https://passportofficefinder.com/facility/butler-post-office-2/ 0c 2i 44.0
+https://passportofficefinder.com/facility/carmel-post-office/ 0c 1i 9.0
+https://passportofficefinder.com/facility/carolina-post-office/ 0c 2i 84.5
+
+QUERIES 480d
+apple valley passport office 1 2 5.0
+castaic passport mega site 1 7 6.3
+dover post office passport appointment 1 1 10.0
+libby post office 1 1 10.0
+locate passport facility 1 4 40.8
+passport appointments 1 47 16.5
+passport information center phone number 1 1 8.0
+passport office mckinney 1 2 9.5
+passports 1 1 18.0
+plymouth passport office 1 1 6.0
+post office passport appointment 1 76 9.8
+post office passport walk in hours 1 4 10.0
+walk in passport services near me 1 8 10.4
+wcu passport 1 4 15.3
+where to get a passport 1 20 15.3
+100 civic center dr lake forest ca 92630 0 1 38.0
+100 civic plaza dublin ca 94568 0 2 31.0
+100 w houston st san antonio tx 78205 0 3 52.0
+10121 e adamo dr 0 1 24.0
+10201 flatlands ave 0 1 62.0
+1025 w 20th ave oshkosh wi 0 2 66.0
+10660 page ave fairfax va 0 1 27.0
+11000 wilshire blvd passport 0 4 69.5
+111 genesee street suite 101 buffalo ny 14203 0 2 9.0
+111 genesee street, suite 101 buffalo, ny 14203 0 1 10.0
+11420 santa monica blvd 0 1 61.0
+1210 s glebe rd arlington va 22204 0 1 45.0
+12224 ne bel-red road 0 1 28.0
+1422 eugene heimann circle richmond texas 0 1 34.0
+1425 battlefield blvd n 0 1 31.0
+1530 greensmark dr houston tx 77067 0 5 56.2
+1590 park ave orange park 0 1 8.0
+1702 whetstone way baltimore md 21230 0 2 70.0
+1776 n scottsdale rd scottsdale az 85257 0 1 25.0
+1820 harris houston rd, charlotte, nc 28262 0 1 28.0
+1822 w braker ln 0 7 56.1
+1822 w braker ln austin tx 78758 0 1 52.0
+1860 sierra gardens dr roseville ca 0 1 45.0
+1860 sierra gardens dr roseville ca 95661 0 1 28.0
+1890 first capitol drive 0 1 11.0

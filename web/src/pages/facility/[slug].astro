@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Horas from '../../components/Horas.astro';
+import Lista from '../../components/Lista.astro';
+import { F, byId, est, ag, TIPO, href, n, plural, telHref, mapsHref, cityOf, crumbs, REVISADO, MES, DATASET, SITE } from '../../lib/u.js';
+export function getStaticPaths() { return F.filter((f) => f.p1).map((f) => ({ params: { slug: f.slug }, props: { f } })); }
+const { f } = Astro.props;
+const e = est[f.stSlug]; const a = ag[f.ag]; const t = TIPO[f.tipo]; const c = cityOf(f);
+const near = f.near.map((x) => ({ f: byId[x.id], mi: x.mi }));
+const sat = f.nearSat ? byId[f.nearSat] : null; const pho = f.nearPhoto ? byId[f.nearPhoto] : null;
+const mi = (x) => (x < 0.1 ? 'same ZIP code' : x + ' mi');
+const base = `${f.name}, ${f.city}, ${f.st}`;
+const title = (base.length <= 44 ? `${base}: Passport Hours & Options` : base.length <= 55 ? `${base} Passport Hours` : `${f.name.slice(0, 50).trim()} – Passport Hours`);
+const desc = `${f.name} in ${f.city}, ${f.st}: ${f.h.horas} passport hours a week${f.h.sab ? ' including Saturday' : ', weekdays only'}${f.photo ? ', photos on site' : ''}. ${plural(f.n10, 'other facility', 'other facilities')} within 10 miles; nearest agency ${f.agMi} mi.`;
+const cmp = f.pctHoras >= 66 ? `more passport hours than ${f.pctHoras}% of facilities in ${e.name}` : f.pctHoras <= 33 ? `fewer passport hours than most facilities in ${e.name} (only ${f.pctHoras}% have fewer)` : `about the typical number of hours for ${e.name} (state median: ${e.medHoras} h)`;
+const ld = [crumbs([['Home', '/'], [e.name, `/${e.slug}/`], ...(c ? [[f.city, `/${e.slug}/${c.slug}/`]] : []), [f.name, `/facility/${f.slug}/`]]),
+  { '@context': 'https://schema.org', '@type': 'Place', name: f.name, address: { '@type': 'PostalAddress', streetAddress: f.street, addressLocality: f.city, addressRegion: f.st, postalCode: f.zip, addressCountry: 'US' }, ...(f.phone ? { telephone: f.phone } : {}), ...(f.geo && !f.approx ? { geo: { '@type': 'GeoCoordinates', latitude: f.geo[0], longitude: f.geo[1] } } : {}), url: `${SITE}/facility/${f.slug}/` }];
+const apTxt = f.h.apShare === 100 ? 'All listed hours are marked by appointment' : f.h.apShare > 0 ? `${f.h.apShare}% of listed hours are marked by appointment` : 'No hours are marked by appointment in the listing';
+---
+<Base title={title} desc={desc} path={`/facility/${f.slug}/`} ld={ld}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › <a href={`/${e.slug}/`}>{e.name}</a> › {c ? <><a href={`/${e.slug}/${c.slug}/`}>{f.city}</a> › </> : null}{f.name}</p>
+  <div class="grid2">
+  <article>
+    <p class="kicker">{t.label} · {f.city}, {f.st}</p>
+    <h1>{f.name}</h1>
+    <p class="lead">{t.label}{f.county ? ` in ${f.county}` : ''} where you can submit Form DS-11: {f.h.horas} passport hours over {f.h.dias} {f.h.dias === 1 ? 'day' : 'days'} a week{f.h.early ? `, starting as early as ${f.h.early}` : ''}.</p>
+    <div class="acts">
+      <a class="btn" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Which form and fees?</a>
+      <a class="btn alt" href="#compare"><svg class="i"><use href="/i.svg#pin"/></svg> Compare nearby</a>
+      {f.usps ? <a class="btn alt" href="/passport-at-the-post-office/"><svg class="i"><use href="/i.svg#cal"/></svg> Post office booking</a> : <a class="btn alt" href="/passport-appointment/"><svg class="i"><use href="/i.svg#cal"/></svg> What to bring</a>}
+    </div>
+
+    <h2 style="margin-top:.6em">This location at a glance</h2>
+    <div class="facts">
+      <div class="fact"><b>{f.h.horas} h</b><span>passport hours a week, {cmp}</span></div>
+      <div class="fact"><b>{f.h.sab ? 'Open' : 'Closed'}</b><span>on Saturday{!f.h.sab && sat ? `; nearest Saturday option: ${sat.name} (${mi(f.nearSatMi)})` : ''}</span></div>
+      <div class="fact"><b>{f.photo ? 'Yes' : 'No'}</b><span>passport photos taken on site{!f.photo && pho ? `; nearest with photos: ${pho.name} (${mi(f.nearPhotoMi)})` : ''}</span></div>
+      <div class="fact"><b>{f.n10}</b><span>other acceptance {f.n10 === 1 ? 'facility' : 'facilities'} within 10 miles ({f.n25} within 25)</span></div>
+      {f.county && <div class="fact"><b>{f.cN}</b><span>{f.cN === 1 ? 'facility' : 'facilities'} in {f.county} in total</span></div>}
+      <div class="fact"><b>{n(f.agMi)} mi</b><span>to the nearest passport agency, for travel within 14 days</span></div>
+    </div>
+
+    <h2>Passport hours</h2>
+    <Horas h={f.h} />
+    <p class="small muted">{apTxt}.{f.h.lunch ? ' Closed at midday on some days.' : ''}{f.h.late ? ` Latest weekday close: ${f.h.late}.` : ''}</p>
+    {f.note && <div class="warm"><p><strong>Facility note in the official listing:</strong> {f.note}</p></div>}
+
+    <h2 id="compare">Nearby facilities compared</h2>
+    <p class="small muted">Straight-line miles between ZIP code centers{f.approx ? '; position estimated from the city' : ''}.</p>
+    <Lista filas={near} conDist />
+    {c && <p><a href={`/${e.slug}/${c.slug}/`}>All {c.ids.length} passport facilities in {f.city} side by side</a> · <a href={`/${e.slug}/`}>{e.name} overview</a></p>}
+    {!c && <p><a href={`/${e.slug}/`}>See every acceptance facility in {e.name}</a> or <a href="/search/">search from another ZIP code</a>.</p>}
+
+    <p><strong>Flying within 14 days?</strong> Skip {f.name} and book the <a href={`/agency/${a.slug}/`}>{a.name}</a> ({a.city}, {a.state}, {n(f.agMi)} mi).</p>
+
+    <div class="src">
+      <p><strong>Source:</strong> State Department acceptance facility database (copy of {DATASET}); distances and county from Census ZIP data; comparisons are ours. Updated {MES}, reviewed {REVISADO}.</p>
+    </div>
+    <a class="next" href="/passport-fee-calculator/"><div><span>Next step</span><strong>{f.usps ? 'Book a post office slot and check your fees' : 'Check your form and the two payments'}</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+  </article>
+  <aside class="side">
+    <div class="panel contact">
+      <h2>Contact & directions</h2>
+      <div class="row"><svg class="i"><use href="/i.svg#pin"/></svg><div>{f.street}<br />{f.city}, {f.st} {f.zip}</div></div>
+      {f.phone && <div class="row"><svg class="i"><use href="/i.svg#phone"/></svg><a href={telHref(f.phone)}>{f.phone}</a></div>}
+      {f.usps && <div class="row"><svg class="i"><use href="/i.svg#cal"/></svg><div>Post office passport appointments are booked through <a href="https://www.usps.com/scheduler" rel="nofollow noopener" target="_blank">usps.com/scheduler</a>.</div></div>}
+      {!f.usps && f.web && <div class="row"><svg class="i"><use href="/i.svg#globe"/></svg><a href={/^https?:/i.test(f.web) ? f.web.toLowerCase() : 'https://' + f.web.toLowerCase()} rel="nofollow noopener" target="_blank">Facility website</a></div>}
+      <div class="row"><svg class="i"><use href="/i.svg#nav"/></svg><a href={mapsHref(f)} rel="nofollow noopener" target="_blank">Directions in Google Maps</a></div>
+      <p class="small muted">{f.acc ? 'Listed as wheelchair accessible.' : 'Accessibility is not listed; call ahead if you need step-free access.'}</p>
+    </div>
+  </aside>
+  </div>
+</main>
+</Base>

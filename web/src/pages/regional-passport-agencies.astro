@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { AG, n, crumbs, faq, REVISADO, MES } from '../lib/u.js';
+const ags = [...AG].sort((a, b) => a.name.localeCompare(b.name));
+const qs = [
+  ['Who can use a passport agency?', 'People with international travel within 14 calendar days, by appointment only, with proof of travel. Everyone else applies at an acceptance facility or renews by mail or online.'],
+  ['How do I get an agency appointment?', 'Call 1-877-487-2778 (Monday to Friday 8:00 a.m. to 10:00 p.m. Eastern, weekends 10:00 a.m. to 3:00 p.m. Eastern) or use the online passport appointment system. Appointments are free.'],
+];
+---
+<Base title={`Passport Agencies for Urgent Travel: All ${AG.length} Locations`} desc={`All ${AG.length} U.S. passport agencies and centers with hours, addresses and how many acceptance facilities each one is closest to. Appointment only, for travel within 14 days.`} path="/regional-passport-agencies/" ld={[crumbs([['Home', '/'], ['Passport agencies', '/regional-passport-agencies/']]), faq(qs)]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › Passport agencies</p>
+  <p class="kicker">Urgent travel · updated {MES}</p>
+  <h1>Passport agencies for travel within 14 days</h1>
+  <p class="lead">The State Department runs {AG.length} passport agencies and centers that can issue a passport within days. They only see applicants with an appointment and proof of international travel within 14 calendar days. All of them close December 23 to 25, 2026.</p>
+  <div class="acts"><a class="btn" href="/expedited-passport/"><svg class="i"><use href="/i.svg#bolt"/></svg> Urgent vs. expedited</a><a class="btn alt" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Fees to bring</a></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Agency</th><th>City</th><th>Hours</th><th>Closest agency for</th></tr></thead>
+    <tbody>{ags.map((a) => <tr><td><a href={`/agency/${a.slug}/`} style="font-weight:800">{a.name}</a></td><td data-l="City">{a.city}, {a.state}</td><td data-l="Hours" class="small">{a.hours}</td><td data-l="Closest for" class="num">{n(a.nFac)} facilities</td></tr>)}</tbody>
+  </table></div>
+  <p class="small muted">"Closest agency for" counts the acceptance facilities in the State Department database whose nearest agency, in a straight line, is that one. A large number means many people around it, and usually more demand for appointments.</p>
+  <h2>Questions</h2>
+  {qs.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  <div class="src"><p><strong>Sources.</strong> Agency list, addresses and hours: travel.state.gov appointment pages (list updated November 18, 2026; each agency page shows its own date). Counts: our calculation. Reviewed {REVISADO}. The Special Issuance Agency in Washington, D.C. handles official and diplomatic passports and is not listed here.</p></div>
+  <a class="next" href="/how-long-does-a-passport-take/"><div><span>Next step</span><strong>Not that urgent? Check current processing times</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+</main>
+</Base>

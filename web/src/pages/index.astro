@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import ZipTool from '../components/ZipTool.astro';
+import { EST, AG, NAC, TIPO, n, pct, FEES, MES, DATASET, REVISADO } from '../lib/u.js';
+const estados = EST.filter((e) => e.n > 0);
+const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Passport Office Finder', url: 'https://passportofficefinder.com/' }, { '@context': 'https://schema.org', '@type': 'Organization', name: 'Passport Office Finder', url: 'https://passportofficefinder.com/', logo: 'https://passportofficefinder.com/icon-512.png', email: 'contact@passportofficefinder.com' }];
+const tipos = Object.entries(NAC.tipos).sort((a, b) => b[1] - a[1]);
+---
+<Base title="Passport Office Finder: Where to Apply for a U.S. Passport" desc={`Find a passport acceptance facility by ZIP code among ${n(NAC.t)} locations, work out your form and fees, and see which passport agency handles urgent travel near you.`} path="/" ld={ld}>
+<main>
+  <section class="hero w">
+    <div class="hero-g">
+      <div>
+        <p class="kicker">U.S. passports · updated {MES}</p>
+        <h1>Where to apply for a U.S. passport, and what to bring</h1>
+        <p class="lead">First passport, a child's passport or a lost one: you apply in person at one of {n(NAC.t)} acceptance facilities. This site compares them by hours, Saturday service and photos, and works out the exact fees for your case.</p>
+        <div class="acts">
+          <a class="btn" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Form and fee calculator</a>
+          <a class="btn alt" href="/regional-passport-agencies/"><svg class="i"><use href="/i.svg#bolt"/></svg> Traveling in 14 days?</a>
+        </div>
+      </div>
+      <ZipTool />
+    </div>
+  </section>
+  <section class="w">
+    <h2>Pick your situation</h2>
+    <div class="tiles">
+      <a class="tile" href="/passport-fee-calculator/"><strong><svg class="i"><use href="/i.svg#doc"/></svg> First passport or a child's</strong><span>Form DS-11 in person: ${FEES.adultBook} + ${FEES.exec} for an adult book, ${FEES.childBook} + ${FEES.exec} under 16.</span></a>
+      <a class="tile" href="/passport-fees/"><strong><svg class="i"><use href="/i.svg#doc"/></svg> Renewing an adult passport</strong><span>Usually by mail or online, no facility visit: ${FEES.adultBook} for a book.</span></a>
+      <a class="tile" href="/expedited-passport/"><strong><svg class="i"><use href="/i.svg#clock"/></svg> Need it faster</strong><span>Expedited service adds ${FEES.expedite} and cuts processing to 2–3 weeks.</span></a>
+      <a class="tile" href="/regional-passport-agencies/"><strong><svg class="i"><use href="/i.svg#bolt"/></svg> Flying within 14 days</strong><span>{AG.length} passport agencies and centers, by appointment only.</span></a>
+      <a class="tile" href="/walk-in-passport/"><strong><svg class="i"><use href="/i.svg#cal"/></svg> Hoping to walk in</strong><span>What the official listing says about appointments, and how to read it.</span></a>
+      <a class="tile" href="/talk-to-a-real-person/"><strong><svg class="i"><use href="/i.svg#phone"/></svg> Need to ask someone</strong><span>Which phone line answers which question.</span></a>
+    </div>
+    <h2>The facility network in numbers</h2>
+    <div class="facts">
+      <div class="fact"><b>{n(NAC.t)}</b><span>acceptance facilities in the State Department database</span></div>
+      <div class="fact"><b>{pct(NAC.tipos['post-office'], NAC.t)}%</b><span>are post offices; the rest are clerks, libraries and local offices</span></div>
+      <div class="fact"><b>{n(NAC.sab)}</b><span>list Saturday hours ({pct(NAC.sab, NAC.t)}%)</span></div>
+      <div class="fact"><b>{n(NAC.photo)}</b><span>take passport photos on site</span></div>
+      <div class="fact"><b>{n(NAC.cTot - NAC.cCon)}</b><span>of {n(NAC.cTot)} counties have no facility at all</span></div>
+    </div>
+    <p class="small muted">By type: {tipos.map(([t, k]) => `${TIPO[t].plural} ${n(k)}`).join(' · ')}. Our count from the State Department database (copy of {DATASET}).</p>
+    <h2 id="states">Browse by state</h2>
+    <ul class="states">{estados.map((e) => <li><a href={`/${e.slug}/`}>{e.name}</a> <small>{n(e.n)}</small></li>)}</ul>
+    <a class="next" href="/how-long-does-a-passport-take/"><div><span>Before you book</span><strong>Check current processing times: 4–6 weeks routine, 2–3 expedited</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+    <p class="small muted" style="margin-top:18px">Reviewed {REVISADO}.</p>
+  </section>
+</main>
+</Base>

@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { CIU, byId, est, ag, TIPO, href, n, crumbs, REVISADO, MES, DATASET, telHref } from '../../../lib/u.js';
+export function getStaticPaths() { return CIU.map((c) => ({ params: { state: c.st, city: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const e = est[c.st];
+const fs_ = c.ids.map((i) => byId[i]).sort((a, b) => b.h.horas - a.h.horas);
+const sab = fs_.filter((f) => f.h.sab); const pho = fs_.filter((f) => f.photo);
+const tarde = [...fs_].filter((f) => f.h.lateMin).sort((a, b) => b.h.lateMin - a.h.lateMin)[0];
+const temprano = [...fs_].filter((f) => f.h.earlyMin).sort((a, b) => a.h.earlyMin - b.h.earlyMin)[0];
+const sinCita = fs_.filter((f) => f.h.apShare === 0);
+const a = ag[fs_[0].ag];
+const tipos = {}; for (const f of fs_) tipos[f.tipo] = (tipos[f.tipo] || 0) + 1;
+const title = `Passport Offices in ${c.name}, ${e.st}: ${fs_.length} Compared`;
+const desc = `${fs_.length} places to apply for a passport in ${c.name}, ${e.name}, compared: weekly hours, Saturday service${sab.length ? ` (${sab.length})` : ''}, photos on site${pho.length ? ` (${pho.length})` : ''} and the nearest passport agency.`;
+---
+<Base title={title} desc={desc} path={`/${c.st}/${c.slug}/`} ld={[crumbs([['Home', '/'], [e.name, `/${e.slug}/`], [c.name, `/${c.st}/${c.slug}/`]]), { '@context': 'https://schema.org', '@type': 'ItemList', name: `Passport acceptance facilities in ${c.name}, ${e.st}`, itemListElement: fs_.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name, url: `https://passportofficefinder.com${href(f)}` })) }]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › <a href={`/${e.slug}/`}>{e.name}</a> › {c.name}</p>
+  <p class="kicker">{c.name}, {e.st}{c.county ? ` · ${c.county}` : ''}</p>
+  <h1>Passport offices in {c.name}, {e.name}</h1>
+  <p class="lead">{c.name} has {fs_.length} passport acceptance facilities ({Object.entries(tipos).map(([t, k]) => `${k} ${k === 1 ? TIPO[t].label.toLowerCase() : TIPO[t].plural}`).join(', ')}). The table ranks them by weekly passport hours.</p>
+  <div class="acts">
+    <a class="btn" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Which form and fees?</a>
+    <a class="btn alt" href="/search/"><svg class="i"><use href="/i.svg#search"/></svg> Search by ZIP</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>{fs_[0].h.horas} h</b><span>most weekly hours: {fs_[0].name}</span></div>
+    <div class="fact"><b>{sab.length}</b><span>{sab.length === 1 ? 'location opens' : 'locations open'} on Saturday{sab.length ? `: ${sab.map((f) => f.name).slice(0, 2).join(', ')}${sab.length > 2 ? '…' : ''}` : ''}</span></div>
+    <div class="fact"><b>{pho.length}</b><span>{pho.length === 1 ? 'takes' : 'take'} passport photos on site</span></div>
+    {tarde && <div class="fact"><b>{tarde.h.late}</b><span>latest weekday close: {tarde.name}</span></div>}
+    {temprano && <div class="fact"><b>{temprano.h.early}</b><span>earliest weekday start: {temprano.name}</span></div>}
+  </div>
+
+  <h2>Side-by-side comparison</h2>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Facility</th><th>Hours/week</th><th>Saturday</th><th>Photos</th><th>Appointments</th><th>Phone</th></tr></thead>
+    <tbody>{fs_.map((f) => (
+      <tr>
+        <td><a href={href(f)} style="font-weight:800">{f.name}</a><br /><span class="small muted">{f.street}</span></td>
+        <td class="num" data-l="Hours/week">{f.h.horas}</td>
+        <td data-l="Saturday">{f.h.sab ? <span class="tag">Yes</span> : <span class="tag no">No</span>}</td>
+        <td data-l="Photos">{f.photo ? <span class="tag">Yes</span> : <span class="tag no">No</span>}</td>
+        <td data-l="Appointments">{f.h.apShare === 100 ? 'All hours' : f.h.apShare > 0 ? `${f.h.apShare}% of hours` : 'Not marked'}</td>
+        <td class="num" data-l="Phone">{f.phone ? <a href={telHref(f.phone)}>{f.phone}</a> : '—'}</td>
+      </tr>))}</tbody>
+  </table></div>
+  <p class="small muted">"Appointments" shows how much of each schedule the official listing marks as by appointment. "Not marked" does not guarantee walk-in service: call first.</p>
+
+  <h2>Which one to pick</h2>
+  <ul>
+    <li><strong>Need a weekend slot:</strong> {sab.length ? sab.map((f, i) => <>{i ? ', ' : ''}<a href={href(f)}>{f.name}</a></>) : `none of the ${c.name} facilities list Saturday hours; check the ${e.name} Saturday list on the state page.`}</li>
+    <li><strong>No photo yet:</strong> {pho.length ? pho.map((f, i) => <>{i ? ', ' : ''}<a href={href(f)}>{f.name}</a></>) : 'no facility here lists on-site photos, so bring a 2 x 2 inch photo with you.'}</li>
+    <li><strong>Schedule without an appointment flag:</strong> {sinCita.length ? `${sinCita.length} of ${fs_.length} (${sinCita.slice(0, 3).map((f) => f.name).join(', ')}${sinCita.length > 3 ? '…' : ''})` : 'every location marks some hours as by appointment'}. See <a href="/walk-in-passport/">walk-in options</a>.</li>
+    <li><strong>Leaving within 14 days:</strong> skip the acceptance facility and book the <a href={`/agency/${a.slug}/`}>{a.name}</a>, about {fs_[0].agMi} miles away.</li>
+  </ul>
+
+  <div class="src"><p><strong>Sources.</strong> U.S. Department of State acceptance facility database (copy downloaded {DATASET}); comparisons are our calculations. Updated {MES}, reviewed {REVISADO}.</p></div>
+  <a class="next" href={`/${e.slug}/`}><div><span>Next step</span><strong>Compare with other {e.name} cities and Saturday options</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+</main>
+</Base>

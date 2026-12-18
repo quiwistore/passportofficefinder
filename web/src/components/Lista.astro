@@ -1,0 +1,19 @@
+---
+import { href, TIPO } from '../lib/u.js';
+// filas: [{f, mi?}]
+const { filas, conDist = false } = Astro.props;
+---
+<div class="tw"><table class="stack">
+  <thead><tr><th>Facility</th>{conDist && <th>Distance</th>}<th>Hours a week</th><th>Saturday</th><th>Photos on site</th></tr></thead>
+  <tbody>
+  {filas.map(({ f, mi }) => (
+    <tr>
+      <td><a href={href(f)} style="font-weight:800">{f.name}</a><br /><span class="small muted">{TIPO[f.tipo].label} · {f.city}, {f.st}</span></td>
+      {conDist && <td class="num" data-l="Distance">{mi < 0.1 ? 'same ZIP' : mi + ' mi'}</td>}
+      <td class="num" data-l="Hours a week">{f.h.horas || '—'}</td>
+      <td data-l="Saturday">{f.h.sab ? <span class="tag">Yes</span> : <span class="tag no">No</span>}</td>
+      <td data-l="Photos">{f.photo ? <span class="tag">Yes</span> : <span class="tag no">No</span>}</td>
+    </tr>
+  ))}
+  </tbody>
+</table></div>

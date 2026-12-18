@@ -1,0 +1,26 @@
+DIAGNÓSTICO passportofficefinder.com (18/12/2026) — GSC c05, sc-domain, dataState=all
+
+Serie diaria
+- Primera impresión 17/07/2026. Luna de miel 19-24/07: pico 21 clics/día (20-21/07), 5.588 impr el 21/07, pos 12-15.
+- Caída 25/07/2026: impresiones de 1.430 a 56, posición de 15 a 38. Desde entonces 0-2 clics/día, posición 50-70.
+- Nunca se recuperó (ni con los core updates de ago/nov). No es el spam update de diciembre: es la bajada post luna de miel.
+
+Señal por URL
+- 480 días: 3.007 URLs con impresiones; con señal (>=3 clics o pos<15 con >=100 impr): 4 (WCU passport services 5c, Montgomery AL, Limestone County, Village of Kaser).
+- 120 días: 405 URLs con impresiones, 0 con señal. La home: 1.305 impr, pos 66,8.
+- Queries reales: direcciones ("1822 w braker ln"), "post office passport appointment", "where to get a passport", "walk in passport services near me".
+
+Inspección
+- /facility/western-carolina-university-passport-services/: indexada, último rastreo 08/12.
+- /new-york/brooklyn/: indexada, rastreo 03/12.
+- Está indexada pero hundida: demotion de calidad del sitio, no problema técnico.
+
+Causa probable (auditoría riesgo dic-2026, riesgo 7)
+- 13.400 URLs publicadas de golpe (7.471 fichas + 5.832 ciudades, la mayoría con 1 sola oficina).
+- Fichas con 77% de 6-gramas compartidos; ciudades homónimas (/madison/ x13) con 88% de similitud.
+- H1 de la home "every official office"; fees desactualizados (menor $135, delivery $23: hoy $100 y $26,87).
+- Ningún dato propio por ficha: el dataset iafdb reempaquetado.
+
+Decisión
+- Rehacer con poda fuerte (fase 1 < 2.500 URLs), dato propio calculado por ficha, herramientas reales (fee calculator + buscador por ZIP), fees y tiempos verificados hoy en travel.state.gov.
+- Como 0 URLs tienen señal en 120 días, la poda va por valor, no por tráfico; las URLs podadas hacen 301 a su padre (ciudad o estado).

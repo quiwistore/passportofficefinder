@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Lista from '../../components/Lista.astro';
+import { AG, byId, est, n, crumbs, faq, REVISADO, MES } from '../../lib/u.js';
+export function getStaticPaths() { return AG.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+const cerca = a.cerca.map((i) => ({ f: byId[i], mi: byId[i].agMi }));
+const src = `https://travel.state.gov/en/passports/apply/get-fast/make-appointment/${a.slug}.html`;
+const maps = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${a.street.split(', ').slice(-1)[0]}, ${a.city}, ${a.state} ${a.zip}`);
+const qs = [
+  [`Can I walk in to the ${a.name}?`, `No. The State Department says visits are by appointment only, and you need proof of international travel within 14 calendar days. Appointments are free and are booked online or at 1-877-487-2778.`],
+  [`What are the ${a.name} hours?`, `${a.hours}, closed weekends and federal holidays (State Department page last updated ${a.upd}).`],
+];
+---
+<Base title={`${a.name}: Hours, Address & Who It Serves`.length > 70 ? `${a.name}: Hours & Address` : `${a.name}: Hours, Address & Who It Serves`} desc={`${a.name} in ${a.city}, ${a.state}: appointment-only hours, address, and the ${n(a.nFac)} acceptance facilities for which it is the closest agency (median ${a.medMi} miles).`} path={`/agency/${a.slug}/`} ld={[crumbs([['Home', '/'], ['Passport agencies', '/regional-passport-agencies/'], [a.name, `/agency/${a.slug}/`]]), faq(qs)]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/regional-passport-agencies/">Passport agencies</a> › {a.name}</p>
+  <div class="grid2">
+  <article>
+    <p class="kicker">Passport agency · {a.city}, {a.state}</p>
+    <h1>{a.name}</h1>
+    <p class="lead">One of the State Department's passport agencies and centers, which can print a passport the same day or within days for people with urgent travel. It is not a walk-in office: you need an appointment and proof of travel within 14 calendar days.</p>
+    <div class="acts">
+      <a class="btn" href="/expedited-passport/"><svg class="i"><use href="/i.svg#bolt"/></svg> Do I qualify for urgent service?</a>
+      <a class="btn alt" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Fees to bring</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>{n(a.nFac)}</b><span>acceptance facilities for which this is the closest agency</span></div>
+      <div class="fact"><b>{a.medMi} mi</b><span>median distance from those facilities (farthest: {n(a.maxMi)} mi)</span></div>
+      <div class="fact"><b>{n(a.within50)}</b><span>of them within 50 miles</span></div>
+      {a.otras[0] && <div class="fact"><b>{n(a.otras[0].mi)} mi</b><span>to the next agency: {a.otras[0].name}</span></div>}
+    </div>
+    <h2>Hours</h2>
+    <p>{a.hours}. Closed on weekends and federal holidays. Visits are by appointment only. The State Department has announced that passport agencies and centers close December 23 to 25, 2026.</p>
+    <h2>Where its nearest applicants come from</h2>
+    <p>Counting every acceptance facility in the country and the agency closest to each one, this agency is the nearest for facilities in:</p>
+    <ul class="chips">{a.states.slice(0, 12).map((s) => <li><a href={`/${s.s}/`}>{s.name} <span class="muted">({n(s.n)})</span></a></li>)}</ul>
+    {cerca.length > 0 && <>
+      <h2>Acceptance facilities closest to this agency</h2>
+      <p>For routine or expedited applications that are not urgent enough for an agency appointment, these nearby facilities take Form DS-11.</p>
+      <Lista filas={cerca} conDist />
+    </>}
+    {a.otras.length > 0 && <>
+      <h2>Other agencies within reach</h2>
+      <ul>{a.otras.map((o) => <li><a href={`/agency/${o.s}/`}>{o.name}</a>, {n(o.mi)} miles away</li>)}</ul>
+    </>}
+    <h2>Questions</h2>
+    {qs.map(([q, r]) => <details class="faq"><summary>{q}</summary><p>{r}</p></details>)}
+    <div class="src"><p><strong>Sources.</strong> Address and hours: <a href={src} rel="nofollow noopener" target="_blank">the agency's travel.state.gov page</a> (last updated {a.upd}, read December 2026). Service area figures: our calculation using the State Department acceptance facility database and Census ZIP centroids. Reviewed {REVISADO}.</p></div>
+    <a class="next" href="/how-long-does-a-passport-take/"><div><span>Next step</span><strong>Compare routine, expedited and urgent timelines</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+  </article>
+  <aside class="side">
+    <div class="panel contact">
+      <h2>Contact & directions</h2>
+      <div class="row"><svg class="i"><use href="/i.svg#pin"/></svg><div>{a.street}<br />{a.city}, {a.state} {a.zip}</div></div>
+      <div class="row"><svg class="i"><use href="/i.svg#phone"/></svg><div>Appointments: <a href="tel:+18774872778">1-877-487-2778</a> (TDD/TTY <a href="tel:+18888747793">1-888-874-7793</a>)</div></div>
+      <div class="row"><svg class="i"><use href="/i.svg#globe"/></svg><a href="https://passportappointment.travel.state.gov/" rel="nofollow noopener" target="_blank">Online appointment system</a></div>
+      <div class="row"><svg class="i"><use href="/i.svg#nav"/></svg><a href={maps} rel="nofollow noopener" target="_blank">Directions in Google Maps</a></div>
+      <p class="small muted">Appointments are free. Anyone asking you to pay for one is not the State Department.</p>
+    </div>
+  </aside>
+  </div>
+</main>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { crumbs } from '../lib/u.js';
+---
+<Base title="Contact Passport Office Finder" desc="Report an outdated passport facility phone number, address or hours to Passport Office Finder. We cannot help with applications or appointments." path="/contact/" ld={[crumbs([['Home', '/'], ['Contact', '/contact/']])]}>
+<main class="w"><article class="prose">
+  <p class="crumbs"><a href="/">Home</a> › Contact</p>
+  <h1>Contact</h1>
+  <p class="lead">Found a facility that moved, closed or changed its hours? Tell us and we will check it against the official source.</p>
+  <p>Email <a href="mailto:contact@passportofficefinder.com"><strong>contact@passportofficefinder.com</strong></a> with the facility name, city and what changed. A link to the facility's own website or the State Department listing helps.</p>
+  <div class="warm"><p><strong>We are not a government office.</strong> We cannot book appointments, check the status of an application or see any passport record. For appointments at a passport agency call 1-877-487-2778; for a local facility, use the phone number on its page.</p></div>
+  <p>Read the <a href="/about/">about page</a> for how the site works, or go back to the <a href="/search/">ZIP code search</a>.</p>
+</article></main>
+</Base>

@@ -1,0 +1,15 @@
+FUENTES passportofficefinder.com (rehecha 18/12/2026)
+
+1. Acceptance facilities (7.471): base pública del State Department (iafdb.travel.state.gov/data/Facilities.json, hoy redirige a passportfacilitylocator.travel.state.gov).
+   - Copia usada: data/facilities.json, descargada el 17/07/2026 (la descarga automática hoy devuelve 403 de Cloudflare desde la Mac y desde EE.UU.: NO se forzó con navegador).
+   - Frecuencia sugerida: trimestral, a mano desde un navegador (guardar el JSON en data/facilities.json) y correr scripts/actualizar.mjs.
+2. Passport agencies (28): páginas travel.state.gov/en/passports/apply/get-fast/make-appointment/<slug>.html, leídas el 17-18/12/2026 -> fuentes/agencias-2026-12.json (dirección, horario y "last updated" de cada una).
+3. Fees: travel.state.gov passports fees, Last Updated March 19, 2026 (web/src/lib/u.js, FEES).
+4. Tiempos: travel.state.gov processing times, Last Updated October 5, 2026 (4-6 semanas rutina, 2-3 expedited, hasta 2 semanas de correo cada tramo; urgencia = viaje en 14 días).
+5. Renovación DS-82: travel.state.gov renew, Last Updated October 1, 2026. DS-5504: change-correct, September 28, 2026.
+6. Teléfono 1-877-487-2778, horario y TDD 1-888-874-7793: make-appointment, Last Updated November 18, 2026.
+7. Census: 2024 Gazetteer ZCTA y condados; 2020 ZCTA-county relationship (fuentes/). Distancias = línea recta entre centroides ZCTA.
+8. BLS LAUS: laucnty25.xlsx (anual 2025) y laucntycur14.xlsx (hasta Oct-2026 p). Solo se usa la fuerza laboral para ordenar condados sin facility y priorizar fase 1.
+
+Actualización: node web/scripts/actualizar.mjs (re-baja Census/BLS si cambian, recalcula datos y reconstruye dist).
+Fase 1: 1.000 fichas (condados con más fuerza laboral + todas las que tuvieron clics en GSC), 176 ciudades con >=2 facilities, 57 estados/territorios, 28 agencias, 7 guías, 2 herramientas. Resto en research/fase2.txt (301 a su ciudad o estado vía functions/_middleware.js).

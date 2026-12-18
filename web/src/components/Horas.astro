@@ -1,0 +1,9 @@
+---
+const { h } = Astro.props;
+---
+<div class="tw"><table data-hoy>
+  <thead><tr><th>Day</th><th>Passport acceptance hours</th></tr></thead>
+  <tbody>
+  {h.txt.map((d) => <tr><td>{d.d}</td><td>{d.t ? <>{d.t}{d.ap && <span class="tag" style="margin-left:6px">by appointment</span>}</> : <span class="muted">Not listed</span>}</td></tr>)}
+  </tbody>
+</table></div>

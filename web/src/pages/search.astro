@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import ZipTool from '../components/ZipTool.astro';
+import { NAC, n, pct, crumbs, MES, DATASET } from '../lib/u.js';
+---
+<Base title="Passport Acceptance Facilities Near Me: Search by ZIP" desc={`Type a ZIP code to see the 8 closest of ${n(NAC.t)} passport acceptance facilities, with distance, weekly hours, Saturday service and on-site photos.`} path="/search/" ld={[crumbs([['Home', '/'], ['Search by ZIP', '/search/']])]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › Search by ZIP</p>
+  <div class="hero-g" style="align-items:start">
+    <div>
+      <h1>Passport facilities near a ZIP code</h1>
+      <p class="lead">The search runs in your browser against all {n(NAC.t)} acceptance facilities in the State Department database. Filter for Saturday hours ({n(NAC.sab)} facilities, {pct(NAC.sab, NAC.t)}%) or on-site photos ({n(NAC.photo)}, {pct(NAC.photo, NAC.t)}%).</p>
+      <h2>How the results are ranked</h2>
+      <p>By straight-line distance between your ZIP code's center and each facility's ZIP code center (U.S. Census Bureau 2024 ZIP Code Tabulation Areas). Driving distance will be longer. Your ZIP code is not sent anywhere: the lookup files are downloaded once and compared on your device.</p>
+      <h2>Before you pick one</h2>
+      <ul>
+        <li>Most facilities work by appointment; call or book first. See <a href="/passport-appointment/">how appointments work</a>.</li>
+        <li>Renewing an adult passport? You may not need a facility at all: check the <a href="/passport-fee-calculator/">form and fee calculator</a>.</li>
+        <li>Flying within 14 days? Go to a <a href="/regional-passport-agencies/">passport agency</a> instead.</li>
+      </ul>
+    </div>
+    <ZipTool h="h2" />
+  </div>
+  <p class="small muted" style="margin-top:24px">Facility data: State Department database copy downloaded {DATASET}. Updated {MES}.</p>
+</main>
+</Base>

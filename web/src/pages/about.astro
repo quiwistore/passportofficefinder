@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAC, AG, n, crumbs, DATASET, FEES_UPD, REVISADO } from '../lib/u.js';
+---
+<Base title="About Passport Office Finder" desc="Who runs Passport Office Finder, where its passport facility data comes from, how comparisons are calculated, and what the site does not do." path="/about/" ld={[crumbs([['Home', '/'], ['About', '/about/']])]}>
+<main class="w"><article class="prose">
+  <p class="crumbs"><a href="/">Home</a> › About</p>
+  <h1>About this site</h1>
+  <p class="lead">Passport Office Finder is an independent guide to where and how to apply for a U.S. passport. It is not a government website and has no connection with the U.S. Department of State, USPS or any acceptance facility.</p>
+  <h2>Who runs it</h2>
+  <p>The site is edited by Agustín Mendez from Pinamar, Argentina, who also answers the <a href="/contact/">contact address</a>. Corrections are checked against the official source before a page changes.</p>
+  <h2>Where the data comes from</h2>
+  <ul>
+    <li><strong>Acceptance facilities ({n(NAC.t)}):</strong> the State Department's public acceptance facility database. Our copy was downloaded on {DATASET}; each facility page shows that date.</li>
+    <li><strong>Passport agencies ({AG.length}):</strong> each agency's page on travel.state.gov, read in December 2026, with that page's own "last updated" date.</li>
+    <li><strong>Fees and processing times:</strong> travel.state.gov (fees updated {FEES_UPD}; processing times October 5, 2026).</li>
+    <li><strong>Geography:</strong> U.S. Census Bureau 2024 Gazetteer files (ZIP code and county centers) and the 2020 ZIP-to-county relationship file. Labor force figures used to rank counties come from the BLS Local Area Unemployment Statistics.</li>
+  </ul>
+  <h2>What we calculate</h2>
+  <p>Distances between facilities, the nearest passport agency for each facility, weekly passport hours, Saturday and photo availability, county coverage and the share of hours marked "by appointment" are our own calculations from the sources above. Distances are straight lines between ZIP code centers, not driving routes.</p>
+  <h2>What we don't do</h2>
+  <ul><li>We don't book appointments, take applications, check status or collect fees.</li><li>We don't ask for or store passport numbers or personal documents.</li><li>We don't sell expediting services.</li></ul>
+  <p class="small muted">Reviewed {REVISADO}.</p>
+</article></main>
+</Base>

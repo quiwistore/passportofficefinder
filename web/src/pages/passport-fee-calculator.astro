@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { FEES, FEES_UPD, crumbs, faq, REVISADO, MES } from '../lib/u.js';
+const qs = [
+  ['Do I pay the passport fee and the acceptance fee together?', `No. With Form DS-11 you make two payments: the application fee to "U.S. Department of State" (check or money order sent with the application) and the $${FEES.exec} fee to the facility, which sets its own accepted payment methods.`],
+  ['Who counts as an adult for passport fees?', 'The State Department fee table treats applicants 16 or older as adults and applicants under 16 as children.'],
+  ['Can I renew by mail if my passport was issued when I was 15?', 'No. Mail or online renewal requires a passport issued when you were 16 or older, within the last 15 years, undamaged and not reported lost or stolen. Otherwise you apply in person with Form DS-11.'],
+];
+---
+<Base title="Passport Fee Calculator: Which Form and How Much to Pay" desc={`Answer 4 questions to get your passport form (DS-11, DS-82 or DS-5504), where to submit it and the exact total, using State Department fees updated ${FEES_UPD}.`} path="/passport-fee-calculator/" ld={[crumbs([['Home', '/'], ['Fee calculator', '/passport-fee-calculator/']]), faq(qs), { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Passport form and fee calculator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: 'https://passportofficefinder.com/passport-fee-calculator/' }]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › Fee calculator</p>
+  <p class="kicker">Tool · fees updated by the State Department {FEES_UPD}</p>
+  <h1>Passport form and fee calculator</h1>
+  <p class="lead">Tell us whose passport it is and what you already have. You get the form, where it goes and the exact amount of each payment.</p>
+  <div class="grid2">
+  <div class="tool" id="calc">
+    <div class="q"><p>1. Who is the passport for?</p><div class="seg"><label><input type="radio" name="who" value="a" checked /> Someone 16 or older</label><label><input type="radio" name="who" value="c" /> A child under 16</label></div></div>
+    <div class="q" id="q2"><p>2. Does this person have a previous U.S. passport?</p><div class="seg"><label><input type="radio" name="prev" value="n" checked /> No, it's the first</label><label><input type="radio" name="prev" value="y" /> Yes</label></div></div>
+    <div class="q" id="q3" hidden><p>3. Is all of this true about the most recent passport?</p>
+      <div class="seg" style="flex-direction:column;align-items:flex-start">
+        <label><input type="checkbox" class="el" /> I have it, and it was never reported lost or stolen</label>
+        <label><input type="checkbox" class="el" /> It is not damaged beyond normal wear</label>
+        <label><input type="checkbox" class="el" /> It was issued in the last 15 years</label>
+        <label><input type="checkbox" class="el" /> It was issued when I was 16 or older, valid for 10 years</label>
+        <label><input type="checkbox" class="el" /> It is in my current name, or I have a marriage certificate, divorce decree or court order</label>
+      </div>
+      <div class="seg" style="margin-top:10px"><label><input type="checkbox" id="fix" /> It was issued less than a year ago and I only need a name change or an error fixed</label></div>
+    </div>
+    <div class="q"><p>4. What do you need?</p><div class="seg"><label><input type="radio" name="prod" value="book" checked /> Book (all international travel)</label><label><input type="radio" name="prod" value="card" /> Card only (land and sea: Canada, Mexico, Caribbean, Bermuda)</label><label><input type="radio" name="prod" value="both" /> Both</label></div></div>
+    <div class="q"><p>5. How fast?</p><div class="seg"><label><input type="radio" name="spd" value="r" checked /> Routine (4–6 weeks)</label><label><input type="radio" name="spd" value="e" /> Expedited (2–3 weeks)</label><label><input type="radio" name="spd" value="u" /> Travel within 14 days</label></div>
+      <div class="seg" style="margin-top:10px"><label><input type="checkbox" id="dlv" /> Add 1–3 day return delivery</label></div></div>
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+  <aside class="side">
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:1.1rem">Official fee table</h2>
+      <div class="tw"><table><thead><tr><th>Item</th><th>Fee</th></tr></thead><tbody>
+        <tr><td>Adult book (16+)</td><td class="num">${FEES.adultBook}</td></tr>
+        <tr><td>Adult card</td><td class="num">${FEES.adultCard}</td></tr>
+        <tr><td>Adult book + card</td><td class="num">${FEES.adultBoth}</td></tr>
+        <tr><td>Child book (under 16)</td><td class="num">${FEES.childBook}</td></tr>
+        <tr><td>Child card</td><td class="num">${FEES.childCard}</td></tr>
+        <tr><td>Child book + card</td><td class="num">${FEES.childBoth}</td></tr>
+        <tr><td>Execution / acceptance fee (DS-11 only)</td><td class="num">${FEES.exec}</td></tr>
+        <tr><td>Expedited service</td><td class="num">${FEES.expedite}</td></tr>
+        <tr><td>1–3 day return delivery</td><td class="num">${FEES.delivery}</td></tr>
+        <tr><td>File search (no citizenship evidence)</td><td class="num">${FEES.fileSearch}</td></tr>
+      </tbody></table></div>
+      <p class="small muted">Source: travel.state.gov passport fees page, last updated {FEES_UPD}. Name change or data correction with Form DS-5504 within a year: no fee (expedite still ${FEES.expedite}).</p>
+    </div>
+  </aside>
+  </div>
+  <h2>Questions</h2>
+  {qs.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  <p class="small muted">Rules from travel.state.gov pages on fees (updated {FEES_UPD}), renewal (October 1, 2026) and name changes and corrections (September 28, 2026). Reviewed {REVISADO}.</p>
+  <a class="next" href="/search/"><div><span>Next step</span><strong>Find the closest acceptance facility to your ZIP code</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+</main>
+<script is:inline define:vars={{ FE: FEES }}>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)},v=function(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:null};
+function m(x){return '$'+(Math.round(x*100)/100).toFixed(x%1?2:0)}
+function go(){
+ var who=v('who'),prev=v('prev'),prod=v('prod'),spd=v('spd'),dl=$('#dlv').checked;
+ $('#q2').hidden=who==='c'; var showEl=who==='a'&&prev==='y'; $('#q3').hidden=!showEl;
+ var ok=showEl&&[].every.call($$('.el'),function(c){return c.checked}), fix=showEl&&$('#fix').checked;
+ var form,where,app,exe=0,notes=[];
+ if(fix){form='DS-5504';where='By mail to the address on the form';app=0;notes.push('Send your current passport, one photo and the name-change document or proof of the error.');}
+ else if(ok){form='DS-82 (renewal)';where=spd==='u'?'In person at a passport agency, by appointment':'By mail, or online if eligible (online renewal is for routine service)';app=prod==='book'?FE.adultBook:prod==='card'?FE.adultCard:FE.adultBoth;notes.push('No acceptance facility visit and no execution fee.');}
+ else{form='DS-11 (apply in person)';where=spd==='u'?'In person at a passport agency, by appointment':'In person at an acceptance facility';var ch=who==='c';app=ch?(prod==='book'?FE.childBook:prod==='card'?FE.childCard:FE.childBoth):(prod==='book'?FE.adultBook:prod==='card'?FE.adultCard:FE.adultBoth);exe=FE.exec;if(ch)notes.push('Children under 16 must appear in person; plan for parental consent from both parents or guardians.');if(who==='a'&&prev==='y')notes.push('Your old passport does not qualify for renewal, so you apply as if new.');}
+ var ex=(spd==='e'||spd==='u')?FE.expedite:0, d=dl?FE.delivery:0, toState=app+ex+d, tot=toState+exe;
+ if(spd==='u')notes.push('Bring proof of international travel within 14 calendar days. Book at 1-877-487-2778 or the online appointment system.');
+ var h='<p style="margin:0" class="small muted">Your result</p><p class="tot">'+m(tot)+'</p><p><strong>Form:</strong> '+form+'<br><strong>Where:</strong> '+where+'</p><ul>';
+ h+='<li>To "U.S. Department of State": <strong>'+m(toState)+'</strong>'+(ex?' (includes '+m(ex)+' expedite)':'')+(d?' (includes '+m(d)+' delivery)':'')+'</li>';
+ if(exe&&spd!=='u')h+='<li>To the acceptance facility, as a separate payment: <strong>'+m(exe)+'</strong></li>';
+ if(exe&&spd==='u')h+='<li>Execution fee at the agency: <strong>'+m(exe)+'</strong></li>';
+ h+='</ul>'+(notes.length?'<p class="small">'+notes.join(' ')+'</p>':'');
+ h+='<p><a class="btn" href="'+(spd==='u'?'/regional-passport-agencies/':form.indexOf('DS-11')===0?'/search/':'/passport-fees/')+'">'+(spd==='u'?'Find your passport agency':form.indexOf('DS-11')===0?'Find a facility near you':'Renewal and fee details')+'</a></p>';
+ $('#out').innerHTML=h;
+}
+$('#calc').addEventListener('change',go);go();
+})();
+</script>
+</Base>

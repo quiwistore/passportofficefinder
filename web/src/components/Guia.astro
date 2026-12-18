@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { GUIAS } from '../lib/guias.js';
+import { crumbs, REVISADO, MES } from '../lib/u.js';
+const { slug } = Astro.props;
+const g = GUIAS.find((x) => x.slug === slug);
+const otras = GUIAS.filter((x) => x.slug !== slug);
+---
+<Base title={g.title} desc={g.desc} path={`/${g.slug}/`} ld={[crumbs([['Home', '/'], [g.h1, `/${g.slug}/`]]), { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, dateModified: '2026-12-18', author: { '@type': 'Organization', name: 'Passport Office Finder' }, publisher: { '@type': 'Organization', name: 'Passport Office Finder' }, mainEntityOfPage: `https://passportofficefinder.com/${g.slug}/` }]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › {g.h1}</p>
+  <div class="grid2">
+  <article class="prose">
+    <p class="kicker">Guide · updated {MES}</p>
+    <h1>{g.h1}</h1>
+    <div class="acts"><a class="btn" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Fee calculator</a><a class="btn alt" href="/search/"><svg class="i"><use href="/i.svg#search"/></svg> Facilities near me</a></div>
+    <Fragment set:html={g.body()} />
+    <div class="src"><p><strong>Sources.</strong> Fees, processing times, renewal rules and phone hours: travel.state.gov pages read in December 2026 (dates of their last update are given in the text). Facility counts: our calculation from the State Department acceptance facility database. Reviewed {REVISADO}.</p></div>
+    <a class="next" href={g.next[0]}><div><span>Next step</span><strong>{g.next[1]}</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+  </article>
+  <aside class="side">
+    <div class="panel"><h2 style="margin-top:0;font-size:1.05rem">More guides</h2>
+      <ul style="list-style:none;padding:0">{otras.map((o) => <li><a href={`/${o.slug}/`}>{o.h1}</a></li>)}<li><a href="/regional-passport-agencies/">Passport agencies for urgent travel</a></li></ul>
+    </div>
+  </aside>
+  </div>
+</main>
+</Base>

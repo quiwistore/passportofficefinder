@@ -1,0 +1,14 @@
+---
+const { h = 'h2', title = 'Find the closest acceptance facilities' } = Astro.props;
+const H = h;
+---
+<div class="tool">
+  <H style="margin:0 0 10px;font-size:1.25rem">{title}</H>
+  <form id="zf" action="/search/" method="get">
+    <label for="zip">Your ZIP code</label>
+    <div class="zipf"><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 60614" /><button class="btn" type="submit"><svg class="i"><use href="/i.svg#search"/></svg> Search</button></div>
+    <div class="opts"><label><input type="checkbox" id="osat" /> Open Saturday</label><label><input type="checkbox" id="opho" /> Photos on site</label></div>
+  </form>
+  <div id="zres" class="res" aria-live="polite"></div>
+</div>
+<script is:inline src="/zip.js" defer></script>

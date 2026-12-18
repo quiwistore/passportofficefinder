@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Lista from '../../components/Lista.astro';
+import { F, EST, CIU, ag, TIPO, href, n, pct, plural, crumbs, faq, REVISADO, MES, DATASET } from '../../lib/u.js';
+export function getStaticPaths() { return EST.map((e) => ({ params: { state: e.slug }, props: { e } })); }
+const { e } = Astro.props;
+const fs_ = F.filter((f) => f.stSlug === e.slug);
+const ciudades = CIU.filter((c) => c.st === e.slug).sort((a, b) => b.ids.length - a.ids.length);
+const sabados = fs_.filter((f) => f.h.sab).sort((a, b) => b.h.horas - a.h.horas);
+const masHoras = [...fs_].sort((a, b) => b.h.horas - a.h.horas).slice(0, 8);
+const porCiudad = {}; for (const f of fs_) (porCiudad[f.city] ||= []).push(f);
+const nombresCiudad = Object.keys(porCiudad).sort();
+const tipos = Object.entries(e.tipos).sort((a, b) => b[1] - a[1]);
+const agPrin = e.ags.slice(0, 3).map((x) => ({ a: ag[x.s], n: x.n }));
+const sinCond = e.sinFac.slice(0, 12);
+const title = e.n === 1 ? `Passport Office in ${e.name}: Hours and Options` : `Passport Offices in ${e.name}: ${n(e.n)} Places to Apply`;
+const desc = `Where to apply for a passport in ${e.name}: ${n(e.n)} acceptance facilities, ${n(e.sab)} open Saturdays, ${n(e.photo)} with photos on site. County coverage and nearest passport agency.`;
+const qs = [
+  [`How many places accept passport applications in ${e.name}?`, `The State Department lists ${n(e.n)} passport acceptance facilities in ${e.name}, covering ${e.cCon} of its ${e.cTot} counties or county equivalents.`],
+  [`Can I apply for a passport on a Saturday in ${e.name}?`, e.sab ? `Yes, ${n(e.sab)} facilities in ${e.name} list Saturday passport hours. Most of the others are open on weekdays only.` : `None of the ${n(e.n)} facilities in ${e.name} list Saturday passport hours in the official database.`],
+  [`Where is the nearest passport agency to ${e.name}?`, agPrin.length ? `For most facilities in ${e.name}, the closest passport agency is the ${agPrin[0].a.name} in ${agPrin[0].a.city}, ${agPrin[0].a.state}. Agencies are for urgent travel within 14 days and work by appointment only.` : 'See the passport agency list.'],
+];
+---
+<Base title={title.length > 70 ? `Passport Offices in ${e.name}` : title} desc={desc} path={`/${e.slug}/`} ld={[crumbs([['Home', '/'], [e.name, `/${e.slug}/`]]), faq(qs)]}>
+<main class="w">
+  <p class="crumbs"><a href="/">Home</a> › {e.name}</p>
+  <p class="kicker">{e.name} · updated {MES}</p>
+  <h1>Where to apply for a passport in {e.name}</h1>
+  <p class="lead">{e.n === 1 ? 'One place' : `${n(e.n)} places`} in {e.name} {e.n === 1 ? 'accepts' : 'accept'} passport applications: {tipos.map(([t, k], i) => `${i ? (i === tipos.length - 1 ? ' and ' : ', ') : ''}${n(k)} ${k === 1 ? TIPO[t].label.toLowerCase() : TIPO[t].plural}`).join('')}. Here is how they compare on the things that decide where you go.</p>
+  <div class="acts">
+    <a class="btn" href="/search/"><svg class="i"><use href="/i.svg#search"/></svg> Closest to my ZIP</a>
+    <a class="btn alt" href="/passport-fee-calculator/"><svg class="i"><use href="/i.svg#calc"/></svg> Form and fee calculator</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>{n(e.n)}</b><span>acceptance facilities</span></div>
+    <div class="fact"><b>{n(e.sab)}</b><span>open on Saturday ({pct(e.sab, e.n)}%)</span></div>
+    <div class="fact"><b>{n(e.photo)}</b><span>take passport photos on site ({pct(e.photo, e.n)}%)</span></div>
+    {e.cTot > 0 && <div class="fact"><b>{e.cCon} of {e.cTot}</b><span>counties have at least one facility</span></div>}
+    <div class="fact"><b>{e.medHoras} h</b><span>median passport hours a week</span></div>
+  </div>
+
+  {ciudades.length > 0 && <>
+    <h2>Cities with several options</h2>
+    <p>These cities have more than one acceptance facility; each page compares hours, Saturday service and photos.</p>
+    <ul class="chips">{ciudades.map((c) => <li><a href={`/${e.slug}/${c.slug}/`}>{c.name} <span class="muted">({c.ids.length})</span></a></li>)}</ul>
+  </>}
+
+  {sabados.length > 0 && <>
+    <h2>Saturday passport hours in {e.name}</h2>
+    <p>{n(sabados.length)} {sabados.length === 1 ? 'facility lists' : 'facilities list'} Saturday hours{sabados.length > 15 ? '; the 15 with the most weekly hours are shown' : ''}.</p>
+    <Lista filas={sabados.slice(0, 15).map((f) => ({ f }))} />
+  </>}
+
+  <h2>Most weekly passport hours</h2>
+  <p>More hours usually means more appointment slots. These offices list the longest passport schedules in {e.name}.</p>
+  <Lista filas={masHoras.map((f) => ({ f }))} />
+
+  {sinCond.length > 0 && <>
+    <h2>Counties with no acceptance facility</h2>
+    <p>{e.cTot - e.cCon} of {e.cTot} counties in {e.name} have no facility in the official list. Residents there apply in a neighboring county; the largest by labor force are:</p>
+    <p class="small">{sinCond.map((c) => c.name).join(' · ')}</p>
+  </>}
+
+  {agPrin.length > 0 && <>
+    <h2>Urgent travel: nearest passport agencies</h2>
+    <ul>{agPrin.map(({ a, n: k }) => <li><a href={`/agency/${a.slug}/`}>{a.name}</a> ({a.city}, {a.state}) is the closest agency for {plural(k, 'facility', 'facilities')} in {e.name}.</li>)}</ul>
+  </>}
+
+  <h2>Every facility in {e.name}</h2>
+  <p class="small muted">Grouped by city. Locations with their own page are linked; the rest are listed with address and phone.</p>
+  {nombresCiudad.map((cn) => (
+    <details class="faq"><summary>{cn} <span class="muted">({porCiudad[cn].length})</span></summary>
+      <ul>{porCiudad[cn].map((f) => <li>{f.p1 ? <a href={`/facility/${f.slug}/`}>{f.name}</a> : <strong>{f.name}</strong>} <span class="small muted">· {f.street}{f.phone ? ` · ${f.phone}` : ''} · {f.h.horas} h/week{f.h.sab ? ' · Sat' : ''}</span></li>)}</ul>
+    </details>
+  ))}
+
+  <h2>Questions</h2>
+  {qs.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+  <div class="src"><p><strong>Sources.</strong> Facility list: U.S. Department of State acceptance facility database (copy downloaded {DATASET}). Counties: U.S. Census Bureau 2024 Gazetteer and 2020 ZCTA-to-county file. Labor force ranking: BLS Local Area Unemployment Statistics, 2025 annual averages. Counts and comparisons are our calculations. Reviewed {REVISADO}.</p></div>
+  <a class="next" href="/passport-appointment/"><div><span>Next step</span><strong>What to bring to your acceptance appointment</strong></div><svg class="i"><use href="/i.svg#arrow"/></svg></a>
+</main>
+</Base>

@@ -1,0 +1,10 @@
+{
+  "name": "passportofficefinder-web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "build": "astro build && node ../../herramientas-investigacion/optimizar.mjs ../dist && node scripts/postbuild.mjs"
+  },
+  "dependencies": { "astro": "5.13.5" }
+}

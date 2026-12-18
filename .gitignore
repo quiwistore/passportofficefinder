@@ -1,3 +1,5 @@
 site/node_modules/
 .DS_Store
 dist/ads.txt
+web/node_modules/
+web/.astro/
